@@ -439,35 +439,36 @@ export const projects: Project[] = [
     teamSize: "개인",
     github: "https://github.com/jinwonnnnnnn/korean-search-utils",
   },
-  {
-    title: "WeddingJS",
-    subtitle: "모바일 웨딩 청첩장",
-    description:
-      "Framer Motion과 Lenis를 활용한 감성적인 모바일 웨딩 청첩장 프로젝트. 오프닝 애니메이션, 부드러운 스크롤, 갤러리, 배경음악, 카운트다운 기능을 포함합니다.",
-    details: [
-      "framer-motion 기반 감성적인 오프닝 페이드 인/아웃 애니메이션 구현",
-      "lenis 라이브러리로 자연스러운 모바일 스크롤 인터랙션 구현",
-      "갤러리, 배경음악 재생, D-day 카운트다운 기능 개발",
-      "모바일 특화 반응형 UI 설계 및 공유하기 기능 구현",
-    ],
-    achievement: "4일 개발로 Framer Motion + Lenis 조합의 완성도 높은 모바일 청첩장 구현",
-    outcomes: [
-      "복합 애니메이션 연출과 타이밍 제어 심화 경험",
-      "모바일 스크롤 라이브러리(Lenis) 통합 및 성능 최적화",
-    ],
-    tags: ["React 18", "TypeScript", "Vite", "Framer Motion", "Lenis"],
-    company: "개인",
-    type: "personal",
-    duration: "2025.03 · 4일",
-    teamSize: "개인",
-    github: "https://github.com/jinwonnnnnnn/WeddingJS",
-    live: "https://jinwonnnnnnn.github.io/WeddingJS/",
-    images: [
-      "/images/projects/wedding-1.png",
-      "/images/projects/wedding-2.png",
-      "/images/projects/wedding-3.png",
-    ],
-  },
+  // WeddingJS — 임시 비노출 (나중에 살릴 수 있음, 주석 해제하면 복구)
+  // {
+  //   title: "WeddingJS",
+  //   subtitle: "모바일 웨딩 청첩장",
+  //   description:
+  //     "Framer Motion과 Lenis를 활용한 감성적인 모바일 웨딩 청첩장 프로젝트. 오프닝 애니메이션, 부드러운 스크롤, 갤러리, 배경음악, 카운트다운 기능을 포함합니다.",
+  //   details: [
+  //     "framer-motion 기반 감성적인 오프닝 페이드 인/아웃 애니메이션 구현",
+  //     "lenis 라이브러리로 자연스러운 모바일 스크롤 인터랙션 구현",
+  //     "갤러리, 배경음악 재생, D-day 카운트다운 기능 개발",
+  //     "모바일 특화 반응형 UI 설계 및 공유하기 기능 구현",
+  //   ],
+  //   achievement: "4일 개발로 Framer Motion + Lenis 조합의 완성도 높은 모바일 청첩장 구현",
+  //   outcomes: [
+  //     "복합 애니메이션 연출과 타이밍 제어 심화 경험",
+  //     "모바일 스크롤 라이브러리(Lenis) 통합 및 성능 최적화",
+  //   ],
+  //   tags: ["React 18", "TypeScript", "Vite", "Framer Motion", "Lenis"],
+  //   company: "개인",
+  //   type: "personal",
+  //   duration: "2025.03 · 4일",
+  //   teamSize: "개인",
+  //   github: "https://github.com/jinwonnnnnnn/WeddingJS",
+  //   live: "https://jinwonnnnnnn.github.io/WeddingJS/",
+  //   images: [
+  //     "/images/projects/wedding-1.png",
+  //     "/images/projects/wedding-2.png",
+  //     "/images/projects/wedding-3.png",
+  //   ],
+  // },
   {
     title: "풀때기",
     subtitle: "웰빙 맛집 검색 서비스",
