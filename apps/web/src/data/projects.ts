@@ -1,3 +1,13 @@
+export interface Troubleshooting {
+  title: string;
+  problem: string;
+  initialFix?: string;
+  cause: string[];
+  solution: string[];
+  result: string;
+  note?: string;
+}
+
 export interface Project {
   title: string;
   subtitle: string;
@@ -5,6 +15,7 @@ export interface Project {
   details: string[];
   problem?: string;
   solution?: string[];
+  troubleshooting?: Troubleshooting[];
   achievement: string;
   outcomes?: string[];
   tags: string[];
@@ -87,6 +98,27 @@ export const projects: Project[] = [
       "Knip 도입으로 정적 분석 환경 개선 및 레거시 제거 — 미사용 파일 297개 제거, Unused exports 182→0, types 63→0 정리",
       "주소록 대량 업로드 엑셀 양식의 휴대폰 번호 열을 텍스트 서식으로 미리 설정하여 제공 — '셀 서식을 텍스트로 바꿔주세요' 안내 문구를 고객에게 전가하는 대신, 양식 자체를 개선해 고객 문의 감소 및 UX 개선",
     ],
+    troubleshooting: [
+      {
+        title: "알림톡 발송 대상 엑셀 대량 붙여넣기 시 화면 멈춤 (TOAST UI Grid)",
+        problem:
+          "알림톡 발송 기능 개발 중, 발송 대상을 엑셀에서 복사해 Grid에 대량으로 붙여넣는 기능에서 1만 건 이상 붙여넣으면 화면이 수십 초간 멈춤",
+        initialFix:
+          "서비스 안정성을 우선해 입력 건수를 1만 건으로 제한 — 장애는 즉시 막았지만 근본 원인은 남음",
+        cause: [
+          "동일 환경을 재현해 단계별 측정 — 파싱·정제는 전체의 0.1% 미만, Grid 반영이 99.9% (렌더링·파싱 문제가 아니었음)",
+          "appendRow/appendRows가 신규 행 추적을 위해 행마다 기존 목록 전체를 선형 탐색 → 한 번에 넣어도 내부는 O(N²)",
+        ],
+        solution: [
+          "Grid 반영을 resetData 1회(O(N))로 교체",
+          "원본 데이터를 Grid와 분리된 저장소에서 관리 — afterChange로 편집 동기화, copy-on-write로 객체 공유 문제 방지",
+          "대용량(2만 행 이상)은 Web Worker에서 파싱·정제 후 5,000행 단위로 전송",
+          "소량 붙여넣기는 setValue 부분 갱신으로 스크롤·포커스 유지, 클릭한 셀부터 엑셀처럼 덮어쓰기",
+        ],
+        result: "1만 행 기준 25.8초 멈춤 → 약 0.04초, 10만 행도 약 0.3초에 반영",
+        note: "개선안은 이후 재현 프로젝트(React + Vite + tui-grid)에서 측정·검증",
+      },
+    ],
     achievement: "코드 표준화 및 중복 제거로 유지보수 공수 40% 절감",
     outcomes: [
       "사용자 중심의 발송 플로우 개선으로 업무 편의성 향상",
@@ -106,6 +138,8 @@ export const projects: Project[] = [
       "JsSIP",
       "React Hook Form",
       "yup",
+      "TOAST UI Grid",
+      "Web Worker",
     ],
     company: "스탠다드네트웍스",
     type: "company",

@@ -336,6 +336,57 @@ function ProjectModal({
             </div>
           )}
 
+          {project.troubleshooting && project.troubleshooting.length > 0 && (
+            <div className="mb-6">
+              <h4 className="text-xs font-mono text-[#818cf8] uppercase tracking-widest mb-3">트러블슈팅</h4>
+              <div className="space-y-3">
+                {project.troubleshooting.map((t, i) => (
+                  <div key={i} className="p-4 rounded-xl bg-white/2 border border-white/6">
+                    <p className="text-sm font-semibold text-[#fafafa] mb-3">{t.title}</p>
+                    <div className="space-y-3">
+                      <div>
+                        <div className="text-xs font-mono text-[#52525b] uppercase tracking-widest mb-1.5">문제</div>
+                        <p className="text-sm text-[#a1a1aa]">{t.problem}</p>
+                      </div>
+                      {t.initialFix && (
+                        <div>
+                          <div className="text-xs font-mono text-[#52525b] uppercase tracking-widest mb-1.5">당시 대응</div>
+                          <p className="text-sm text-[#a1a1aa]">{t.initialFix}</p>
+                        </div>
+                      )}
+                      <div>
+                        <div className="text-xs font-mono text-[#52525b] uppercase tracking-widest mb-1.5">원인 분석</div>
+                        <ul className="space-y-1">
+                          {t.cause.map((c, j) => (
+                            <li key={j} className="flex items-start gap-2 text-sm text-[#a1a1aa]">
+                              <span className="text-[#52525b] mt-0.5 shrink-0">·</span>
+                              {c}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <div className="text-xs font-mono text-[#52525b] uppercase tracking-widest mb-1.5">개선</div>
+                        <ul className="space-y-1">
+                          {t.solution.map((s, j) => (
+                            <li key={j} className="flex items-start gap-2 text-sm text-[#a1a1aa]">
+                              <span className="text-[#52525b] mt-0.5 shrink-0">→</span>
+                              {s}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="pt-3 border-t border-white/6">
+                        <p className="text-sm text-[#fafafa]">{t.result}</p>
+                        {t.note && <p className="text-xs text-[#52525b] mt-1">{t.note}</p>}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="mb-4 p-4 rounded-xl bg-[#818cf8]/8 border border-[#818cf8]/20">
             <div className="text-xs font-mono text-[#818cf8] uppercase tracking-widest mb-2">핵심 성과</div>
             <p className="text-sm text-[#fafafa]">{project.achievement}</p>
